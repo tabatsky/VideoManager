@@ -17,7 +17,7 @@ fun VideoItem(videoItemEntry: VideoItemEntry) {
     val playlistMatches =
         (Injector.viewModel.expandedPlaylistName == videoItemEntry.videoEntry.playlistName &&
                 !videoItemEntry.videoEntry.deleted) ||
-                (Injector.viewModel.expandedPlaylistName == "Корзина" &&
+                (Injector.viewModel.expandedPlaylistName == "РљРѕСЂР·РёРЅР°" &&
                         videoItemEntry.videoEntry.deleted)
 
     if (playlistMatches &&
