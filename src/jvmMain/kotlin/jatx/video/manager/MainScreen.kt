@@ -17,6 +17,7 @@ import jatx.videomanager.generated.resources.ic_pause
 import jatx.videomanager.generated.resources.ic_play
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalResourceApi::class)
 @Composable
@@ -93,6 +94,7 @@ private fun VideoBox(boxHeightDp: Dp) {
                 isPlaying = Injector.viewModel.isPlaying,
                 seekProgressMs = Injector.viewModel.seekProgressMs,
                 needToSeek = Injector.viewModel.needToSeek,
+                volume = Injector.viewModel.volume,
                 onSeekDone = Injector.viewModel::seekDone,
                 onTimeChanged = Injector.viewModel::onVideoPlayerTimeChanged,
                 onFinished = Injector.viewModel::onVideoFinished
@@ -129,6 +131,41 @@ private fun SliderRow() {
         Text(
             text = Injector.viewModel.currentVideoDuration.formatDuration(),
             modifier = Modifier
+                .padding(4.dp)
+        )
+    }
+}
+
+@Composable
+private fun VolumeRow() {
+    Row(
+        modifier = Modifier
+            .height(32.dp)
+            .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "Громкость",
+            modifier = Modifier
+                .padding(4.dp)
+        )
+        Slider(
+            value = Injector.viewModel.volume.toFloat(),
+            onValueChange = { Injector.viewModel.volume = it.roundToInt() },
+            valueRange = 0f..300f,
+            modifier = Modifier
+                .height(20.dp)
+                .weight(1f),
+            colors = SliderDefaults.colors(
+                thumbColor = Color.Black,
+                activeTrackColor = Color.Black,
+                inactiveTickColor = Color.Gray
+            )
+        )
+        Text(
+            text = "${Injector.viewModel.volume}%",
+            modifier = Modifier
+                .width(56.dp)
                 .padding(4.dp)
         )
     }
@@ -177,12 +214,18 @@ private fun ColumnScope.ControlsAndInfoRow() {
                 }
             }
         }
-        TextField(
-            value = Injector.viewModel.currentVideo?.videoName ?: "",
-            onValueChange = {  },
+        Column(
             modifier = Modifier
                 .weight(1f)
-        )
+        ) {
+            TextField(
+                value = Injector.viewModel.currentVideo?.videoName ?: "",
+                onValueChange = {  },
+                modifier = Modifier
+                    .fillMaxWidth()
+            )
+            VolumeRow()
+        }
         Button(onClick = {
             Injector.viewModel.showVideoContentsDialog()
         }, modifier = Modifier

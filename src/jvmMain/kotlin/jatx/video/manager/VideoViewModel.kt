@@ -43,6 +43,7 @@ class VideoViewModel(
 
     var seekProgressMs by mutableStateOf(0L)
     var needToSeek by mutableStateOf(false)
+    var volume by mutableStateOf(100)
 
     var thumbnails = mutableStateMapOf<Long, ImageBitmap>()
 
